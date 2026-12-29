@@ -1,0 +1,1380 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Silsilah 7 Generasi: hingga Udeg-Udeg / Gantung Siwur</title>
+  <style>
+    :root {
+      --bg: #f6f0e4;
+      --paper: #fcf9f2;
+      --ink: #38291a;
+      --ink-muted: #6e5a44;
+      --line: #9a8062;
+      --accent: #7a5c3a;
+      --gold: #c5a46d;
+      --gold-dark: #9e7e46;
+      --card-bg: #fffdf8;
+      --card-border: #8a7052;
+      --danger: #9b2226;
+      --danger-bg: #fdf2f2;
+      --success: #1b4332;
+      --shadow: 0 8px 24px rgba(56, 41, 26, 0.1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+      background-color: var(--bg);
+      background-image: radial-gradient(rgba(122, 92, 58, 0.12) 0.85px, transparent 0.85px);
+      background-size: 22px 22px;
+      color: var(--ink);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .serif {
+      font-family: Georgia, 'Times New Roman', serif;
+    }
+
+    /* Header & Toolbar */
+    header {
+      background: linear-gradient(135deg, #3e2d1c 0%, #2a1e12 100%);
+      color: #fdf8ef;
+      padding: 14px 22px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      border-bottom: 3.5px solid var(--gold);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.16);
+    }
+
+    .brand h1 {
+      font-size: 1.2rem;
+      color: #f4e2bc;
+      letter-spacing: 0.3px;
+    }
+
+    .brand p {
+      font-size: 0.78rem;
+      color: #dfd1b8;
+      margin-top: 2px;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    button, .btn-label {
+      cursor: pointer;
+      border: 1px solid var(--gold);
+      border-radius: 7px;
+      padding: 7px 12px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      font-family: inherit;
+      white-space: nowrap;
+    }
+
+    .btn-gold {
+      background: var(--gold);
+      color: #2a1e12;
+    }
+    .btn-gold:hover {
+      background: #d5b67d;
+    }
+
+    .btn-light {
+      background: #fffdf8;
+      color: #3e2d1c;
+    }
+    .btn-light:hover {
+      background: #efe6d5;
+    }
+
+    .btn-accent {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+    .btn-accent:hover {
+      background: #5f462b;
+    }
+
+    .btn-danger {
+      background: var(--danger);
+      color: #fff;
+      border-color: var(--danger);
+    }
+    .btn-danger:hover {
+      background: #7b1a1e;
+    }
+
+    .btn-sm {
+      padding: 4px 7px;
+      font-size: 0.68rem;
+      border-radius: 5px;
+    }
+
+    /* Info Bar */
+    .info-bar {
+      background: rgba(255, 253, 248, 0.94);
+      border-bottom: 1px solid #d5c5ab;
+      padding: 8px 22px;
+      font-size: 0.79rem;
+      color: var(--ink-muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .info-bar strong {
+      color: var(--ink);
+    }
+
+    /* Canvas Wrapper (Scrollable) */
+    .canvas-wrapper {
+      flex: 1;
+      overflow: auto;
+      padding: 26px 18px 60px;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
+
+    .chart {
+      position: relative;
+      width: 100%;
+      max-width: 1380px;
+      min-width: 1060px;
+      background:
+        radial-gradient(circle at 50% 45%, rgba(197, 164, 109, 0.14), transparent 68%),
+        var(--paper);
+      border: 2px solid #cbb799;
+      outline: 1px solid #e0d2ba;
+      outline-offset: -8px;
+      border-radius: 14px;
+      padding: 28px 26px 40px;
+      box-shadow: var(--shadow);
+    }
+
+    .chart-header {
+      text-align: center;
+      margin-bottom: 22px;
+      padding-bottom: 12px;
+      border-bottom: 1.5px solid rgba(154, 128, 98, 0.35);
+    }
+
+    .chart-header h2 {
+      font-size: 1.35rem;
+      color: var(--ink);
+      letter-spacing: 0.8px;
+    }
+
+    .chart-header p {
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+      margin-top: 3px;
+    }
+
+    /* Timeline Rows */
+    .level-row {
+      display: grid;
+      grid-template-columns: 175px 1fr;
+      align-items: center;
+      margin-bottom: 16px;
+      position: relative;
+    }
+
+    .level-row.has-rail::before {
+      content: '';
+      position: absolute;
+      left: 7px;
+      top: 50%;
+      bottom: -36px;
+      width: 2px;
+      background: var(--line);
+      opacity: 0.65;
+    }
+
+    .level-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding-right: 12px;
+    }
+
+    .level-dot {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 2.5px solid var(--paper);
+      box-shadow: 0 0 0 1.5px var(--accent);
+      flex-shrink: 0;
+      margin-top: 3px;
+      z-index: 2;
+    }
+
+    .level-label strong {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--ink);
+    }
+
+    .level-label span {
+      font-size: 0.74rem;
+      color: var(--ink-muted);
+    }
+
+    .gen-title {
+      grid-column: 2;
+      text-align: center;
+      font-size: 0.86rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      color: var(--ink);
+      margin: 4px 0 6px;
+      text-transform: uppercase;
+    }
+
+    /* Ancestor Grids & Scrollable Horizontal Rows */
+    .nodes-grid {
+      display: grid;
+      gap: 10px;
+      width: 100%;
+    }
+
+    .cols-8 { grid-template-columns: repeat(8, minmax(105px, 1fr)); }
+    .cols-4 { grid-template-columns: repeat(4, minmax(170px, 1fr)); }
+    .cols-2 { grid-template-columns: repeat(2, minmax(240px, 1fr)); }
+
+    .nodes-row-scroll {
+      display: flex;
+      flex-wrap: nowrap;
+      gap: 10px;
+      width: 100%;
+      overflow-x: auto;
+      padding-bottom: 6px;
+    }
+
+    .nodes-row-scroll .card {
+      flex: 0 0 155px;
+      min-width: 155px;
+    }
+
+    /* Ornate Card */
+    .card {
+      background: var(--card-bg);
+      border: 1.5px solid var(--card-border);
+      outline: 1px solid #d5c3a6;
+      outline-offset: -4px;
+      border-radius: 7px;
+      padding: 10px 8px 8px;
+      text-align: center;
+      min-height: 108px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 2px 6px rgba(62, 46, 30, 0.06);
+      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      border-color: var(--gold-dark);
+      box-shadow: 0 6px 14px rgba(62, 46, 30, 0.14);
+    }
+
+    .card.is-saya {
+      background: #f4ebd8;
+      border: 2px solid #5c4328;
+      outline: 1px solid #b59460;
+      outline-offset: -4px;
+    }
+
+    .card-role {
+      font-size: 0.67rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: var(--accent);
+      margin-bottom: 3px;
+    }
+
+    .card-name {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.25;
+      word-break: break-word;
+    }
+
+    .card-name.empty {
+      color: #aa9880;
+      font-weight: 400;
+      font-style: italic;
+    }
+
+    .card-dates {
+      font-size: 0.67rem;
+      color: var(--ink-muted);
+      margin-top: 3px;
+    }
+
+    .card-parents {
+      margin-top: 5px;
+      padding: 4px 5px;
+      background: rgba(122, 92, 58, 0.08);
+      border-radius: 4px;
+      font-size: 0.63rem;
+      line-height: 1.3;
+      color: var(--ink);
+      word-break: break-word;
+    }
+
+    .card-actions {
+      display: flex;
+      gap: 3px;
+      margin-top: 7px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    /* Connectors between Ancestor Tiers */
+    .connector-wrap {
+      grid-column: 2;
+      height: 18px;
+      display: grid;
+      margin: 0 0 2px;
+    }
+
+    .conn-group {
+      position: relative;
+      height: 100%;
+    }
+
+    .conn-group::before {
+      content: '';
+      position: absolute;
+      left: 25%;
+      right: 25%;
+      top: 0;
+      height: 9px;
+      border-left: 1.5px solid var(--line);
+      border-right: 1.5px solid var(--line);
+      border-bottom: 1.5px solid var(--line);
+    }
+
+    .conn-group::after {
+      content: '';
+      position: absolute;
+      left: 50%;
+      top: 9px;
+      bottom: 0;
+      width: 1.5px;
+      background: var(--line);
+    }
+
+    /* Descendants Branching Tree (Gen 0 ke bawah) */
+    .desc-section {
+      margin-top: 10px;
+      overflow-x: auto;
+      padding: 6px 0 12px;
+    }
+
+    .tree ul {
+      padding-top: 22px;
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      list-style: none;
+    }
+
+    .tree > ul {
+      padding-top: 0;
+    }
+
+    .tree li {
+      list-style: none;
+      text-align: center;
+      position: relative;
+      padding: 22px 10px 0 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .tree li::before,
+    .tree li::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      right: 50%;
+      border-top: 2px solid var(--line);
+      width: 50%;
+      height: 22px;
+    }
+
+    .tree li::after {
+      right: auto;
+      left: 50%;
+      border-left: 2px solid var(--line);
+    }
+
+    .tree li:only-child::after,
+    .tree li:only-child::before {
+      display: none;
+    }
+
+    .tree li:only-child {
+      padding-top: 0;
+    }
+
+    .tree li:first-child::before,
+    .tree li:last-child::after {
+      border: 0 none;
+    }
+
+    .tree li:last-child::before {
+      border-right: 2px solid var(--line);
+      border-radius: 0 7px 0 0;
+    }
+
+    .tree li:first-child::after {
+      border-radius: 7px 0 0 0;
+    }
+
+    .tree ul ul::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 50%;
+      border-left: 2px solid var(--line);
+      width: 0;
+      height: 22px;
+      transform: translateX(-1px);
+    }
+
+    .tree .card {
+      width: 210px;
+      min-width: 210px;
+    }
+
+    /* Modals */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(34, 24, 14, 0.56);
+      backdrop-filter: blur(2px);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+      padding: 16px;
+    }
+
+    .modal-overlay.active {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--paper);
+      border-radius: 12px;
+      width: 100%;
+      max-width: 450px;
+      max-height: 92vh;
+      overflow-y: auto;
+      border-top: 5px solid var(--gold);
+      border-left: 1px solid #cbb799;
+      border-right: 1px solid #cbb799;
+      border-bottom: 1px solid #cbb799;
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.28);
+    }
+
+    .modal-head {
+      background: #3e2d1c;
+      color: #f4e2bc;
+      padding: 14px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .modal-head h2 {
+      font-size: 1.05rem;
+    }
+
+    .modal-close {
+      background: transparent;
+      border: none;
+      color: #f4e2bc;
+      font-size: 1.4rem;
+      padding: 0 4px;
+      line-height: 1;
+    }
+
+    .modal-body {
+      padding: 16px 18px;
+    }
+
+    .validation-box {
+      display: none;
+      background: var(--danger-bg);
+      border: 1px solid #e6b4b4;
+      color: var(--danger);
+      padding: 9px 12px;
+      border-radius: 7px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    .validation-box.show {
+      display: block;
+    }
+
+    .form-group {
+      margin-bottom: 11px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.79rem;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+
+    .req {
+      color: var(--danger);
+      font-weight: 800;
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1.5px solid #cbb799;
+      border-radius: 7px;
+      font-size: 0.88rem;
+      background: #fff;
+      color: var(--ink);
+      outline: none;
+      font-family: inherit;
+    }
+
+    .form-group input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(122, 92, 58, 0.14);
+    }
+
+    .form-group input.input-error {
+      border-color: var(--danger);
+      background: var(--danger-bg);
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .modal-footer {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid #e2d5be;
+    }
+
+    /* Toast */
+    .toast-wrap {
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      z-index: 2000;
+    }
+
+    .toast {
+      padding: 10px 15px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+    }
+
+    .toast.success {
+      background: #3e2d1c;
+      color: #f4e2bc;
+      border: 1px solid var(--gold);
+    }
+
+    .toast.error {
+      background: var(--danger);
+      color: #fff;
+    }
+
+    /* Print */
+    @media print {
+      header,
+      .info-bar,
+      .card-actions,
+      .modal-overlay,
+      .toast-wrap {
+        display: none !important;
+      }
+      body {
+        background: #fff !important;
+        background-image: none !important;
+      }
+      .canvas-wrapper {
+        overflow: visible !important;
+        padding: 0 !important;
+      }
+      .nodes-row-scroll {
+        overflow: visible !important;
+        flex-wrap: wrap !important;
+      }
+      .chart {
+        min-width: 0 !important;
+        width: 100% !important;
+        max-width: none !important;
+        border: 1px solid #cbb799 !important;
+        box-shadow: none !important;
+        padding: 14px !important;
+      }
+      .card {
+        box-shadow: none !important;
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="brand">
+      <h1 class="serif">Silsilah 7 Generasi: Anak (Saya) hingga Udeg-Udeg / Gantung Siwur</h1>
+      <p>Poster Silsilah Keluarga Klasik &bull; Fitur <strong>+ Anak</strong> di Semua Generasi &bull; Mandatori Ayah &amp; Ibu</p>
+    </div>
+    <div class="toolbar">
+      <button type="button" class="btn-light" onclick="resetToExample()">Reset Contoh Gambar</button>
+      <button type="button" class="btn-light" onclick="exportJSON()">Export JSON</button>
+      <label class="btn-label btn-light" for="importFile">Import JSON</label>
+      <input type="file" id="importFile" accept=".json" style="display:none" onchange="importJSON(event)" />
+      <button type="button" class="btn-gold" onclick="window.print()">Cetak / PDF</button>
+    </div>
+  </header>
+
+  <!-- Info Bar -->
+  <div class="info-bar">
+    <span><strong>Petunjuk:</strong> Tekan <strong>+ Anak</strong> pada kartu mana saja di <strong>semua generasi</strong> (Tingkat 6/Udeg-Udeg hingga Generasi 0 ke bawah) untuk menambah cabang ke samping.</span>
+    <span>Total Tercatat: <strong id="totalCount">0</strong> orang &bull; &#10003; Tersimpan otomatis di <code>localStorage</code></span>
+  </div>
+
+  <!-- Main Scrollable Poster -->
+  <div class="canvas-wrapper">
+    <div class="chart" id="chart"></div>
+  </div>
+
+  <!-- Modal Tambah / Edit (Validasi Mandatori) -->
+  <div class="modal-overlay" id="memberModal" role="dialog" aria-modal="true" aria-labelledby="memberModalTitle">
+    <div class="modal">
+      <div class="modal-head">
+        <h2 id="memberModalTitle" class="serif">Edit Anggota</h2>
+        <button type="button" class="modal-close" onclick="closeMemberModal()" aria-label="Tutup">&times;</button>
+      </div>
+      <form class="modal-body" onsubmit="saveMember(event)" novalidate>
+        <input type="hidden" id="mMode" />
+        <input type="hidden" id="mGroup" />
+        <input type="hidden" id="mIndex" />
+        <input type="hidden" id="mTargetGroup" />
+        <input type="hidden" id="mNodeId" />
+        <input type="hidden" id="mParentId" />
+
+        <div id="validationBox" class="validation-box"></div>
+
+        <div class="form-group">
+          <label for="mRole">Peran / Sebutan</label>
+          <input type="text" id="mRole" placeholder="Contoh: Buyut / Anak (Saya)" />
+        </div>
+
+        <div class="form-group">
+          <label for="mName">Nama Lengkap <span class="req">*</span></label>
+          <input type="text" id="mName" placeholder="Wajib diisi" />
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="mBirth">Tgl / Thn Lahir</label>
+            <input type="text" id="mBirth" placeholder="Misal: 1920" />
+          </div>
+          <div class="form-group">
+            <label for="mDeath">Tgl / Thn Wafat</label>
+            <input type="text" id="mDeath" placeholder="Kosongkan jika hidup" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="mFather">Nama Ayah <span class="req">*</span> (Mandatori)</label>
+          <input type="text" id="mFather" placeholder="Wajib diisi" />
+        </div>
+
+        <div class="form-group">
+          <label for="mMother">Nama Ibu <span class="req">*</span> (Mandatori)</label>
+          <input type="text" id="mMother" placeholder="Wajib diisi" />
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn-light" onclick="closeMemberModal()">Batal</button>
+          <button type="submit" class="btn-gold">Simpan Data</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Konfirmasi Hapus Kustom -->
+  <div class="modal-overlay" id="deleteModal" role="dialog" aria-modal="true">
+    <div class="modal" style="max-width:390px;">
+      <div class="modal-head" style="background:var(--danger);">
+        <h2 class="serif" style="color:#fff;">Konfirmasi Hapus</h2>
+        <button type="button" class="modal-close" style="color:#fff;" onclick="closeDeleteModal()">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p id="deleteMessage" style="font-size:0.88rem;line-height:1.5;color:var(--ink);"></p>
+        <div class="modal-footer">
+          <button type="button" class="btn-light" onclick="closeDeleteModal()">Batal</button>
+          <button type="button" class="btn-danger" id="confirmDeleteBtn">Ya, Hapus</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast-wrap" id="toastWrap"></div>
+
+  <script>
+    const STORAGE_KEY = 'silsilah_7gen_poster_final_v1';
+
+    const exampleData = {
+      g6: [
+        { role: 'Leluhur 6', name: '', birth: '', death: '', father: '', mother: '' },
+        { role: 'Leluhur 6', name: '', birth: '', death: '', father: '', mother: '' },
+        { role: 'Leluhur 6', name: '', birth: '', death: '', father: '', mother: '' },
+        { role: 'Leluhur 6', name: '', birth: '', death: '', father: '', mother: '' },
+        { role: 'Leluhur 6', name: '', birth: '', death: '', father: '', mother: '' },
+        { role: 'Leluhur 6', name: '', birth: '', death: '', father: '', mother: '' },
+        { role: 'Leluhur 6', name: '', birth: '', death: '', father: '', mother: '' },
+        { role: 'Leluhur 6', name: '', birth: '', death: '', father: '', mother: '' }
+      ],
+      g5: [
+        { role: 'Wareng', name: 'R Alma', birth: '', death: '', father: '', mother: '' },
+        { role: 'Wareng', name: '', birth: '', death: '', father: '', mother: '' },
+        { role: 'Wareng', name: '', birth: '', death: '', father: '', mother: '' },
+        { role: 'Wareng', name: '', birth: '', death: '', father: '', mother: '' }
+      ],
+      g4: [
+        { role: 'Canggah', name: 'R Jeol', birth: '', death: '', father: 'R Alma', mother: '' },
+        { role: 'Canggah', name: '', birth: '', death: '', father: '', mother: '' },
+        { role: 'Canggah', name: 'R Kahpi', birth: '', death: '', father: '', mother: '' },
+        { role: 'Canggah', name: '', birth: '', death: '', father: '', mother: '' },
+        { role: 'Canggah', name: '', birth: '', death: '', father: '', mother: '' },
+        { role: 'Canggah', name: '', birth: '', death: '', father: '', mother: '' },
+        { role: 'Canggah', name: '', birth: '', death: '', father: '', mother: '' },
+        { role: 'Canggah', name: '', birth: '', death: '', father: '', mother: '' }
+      ],
+      g3: [
+        { role: 'Buyut / Moyang', name: 'R Parna', birth: '', death: '', father: 'R Jeol', mother: '' },
+        { role: 'Buyut / Moyang', name: '', birth: '', death: '', father: '', mother: '' },
+        { role: 'Buyut / Moyang', name: 'Kiai Syamsudin', birth: '', death: '', father: 'R Kahpi', mother: '' },
+        { role: 'Buyut / Moyang', name: '', birth: '', death: '', father: '', mother: '' },
+        { role: 'Buyut / Moyang', name: 'Halili', birth: '', death: '', father: '', mother: '' },
+        { role: 'Buyut / Moyang', name: '', birth: '', death: '', father: '', mother: '' },
+        { role: 'Buyut / Moyang', name: 'R Tokir Natakusumah', birth: '', death: '', father: '', mother: '' },
+        { role: 'Buyut / Moyang', name: '', birth: '', death: '', father: '', mother: '' }
+      ],
+      g2: [
+        { role: 'Kakek dari Ayah', name: 'Bpk. Aid', birth: '', death: '', father: 'R Parna', mother: '' },
+        { role: 'Nenek dari Ayah', name: 'Ma Oneh', birth: '', death: '', father: 'Kiai Syamsudin', mother: '' },
+        { role: 'Kakek dari Ibu', name: 'R Soeryapoetra', birth: '', death: '', father: 'Halili', mother: '' },
+        { role: 'Nenek dari Ibu', name: 'N Y R Romlah', birth: '', death: '', father: 'R Tokir Natakusumah', mother: '' }
+      ],
+      g1: [
+        { role: 'Ayah', name: 'Wahyu Aida Kusuma', birth: '', death: '', father: 'Bpk. Aid', mother: 'Ma Oneh' },
+        { role: 'Ibu', name: 'Rd Yeni sariningsih Soeryaputri', birth: '', death: '', father: 'R Soeryapoetra', mother: 'N Y R Romlah' }
+      ],
+      descendants: [
+        {
+          id: 'd_root_1',
+          role: 'Anak (Saya)',
+          name: 'Nama Saya',
+          birth: '',
+          death: '',
+          father: 'Wahyu Aida Kusuma',
+          mother: 'Rd Yeni sariningsih Soeryaputri',
+          children: []
+        }
+      ]
+    };
+
+    const NEXT_GEN_MAP = {
+      g6: { target: 'g5', label: 'Wareng' },
+      g5: { target: 'g4', label: 'Canggah' },
+      g4: { target: 'g3', label: 'Buyut / Moyang' },
+      g3: { target: 'g2', label: 'Kakek / Nenek' },
+      g2: { target: 'g1', label: 'Orang Tua' },
+      g1: { target: 'descendants', label: 'Anak' }
+    };
+
+    let data = loadData();
+    let pendingDelete = null;
+
+    function loadData() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && parsed.g1 && parsed.descendants) return parsed;
+        }
+      } catch (e) {}
+      return JSON.parse(JSON.stringify(exampleData));
+    }
+
+    function saveData() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+      } catch (e) {
+        showToast('Gagal menyimpan ke localStorage.', 'error');
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str || '').replace(/[&<>"']/g, m => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[m]));
+    }
+
+    function showToast(msg, type = 'success') {
+      const wrap = document.getElementById('toastWrap');
+      const el = document.createElement('div');
+      el.className = 'toast ' + type;
+      el.textContent = msg;
+      wrap.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transition = 'opacity 0.25s';
+        setTimeout(() => el.remove(), 260);
+      }, 2600);
+    }
+
+    function countDescendants(list) {
+      let c = 0;
+      for (const node of (list || [])) {
+        c += 1 + countDescendants(node.children || []);
+      }
+      return c;
+    }
+
+    function countTotal() {
+      return (
+        data.g6.length + data.g5.length + data.g4.length +
+        data.g3.length + data.g2.length + data.g1.length +
+        countDescendants(data.descendants)
+      );
+    }
+
+    function formatDates(item) {
+      const b = (item.birth || '').trim();
+      const d = (item.death || '').trim();
+      if (!b && !d) return '';
+      return `${b || '?'} – ${d || 'Hidup'}`;
+    }
+
+    function renderAncestorCard(groupKey, idx, item) {
+      const hasName = item.name && item.name.trim() !== '';
+      const dates = formatDates(item);
+      const hasParents = (item.father && item.father.trim()) || (item.mother && item.mother.trim());
+
+      return `
+        <div class="card">
+          <div>
+            <div class="card-role">${escapeHtml(item.role || 'Leluhur')}</div>
+            <div class="card-name serif ${hasName ? '' : 'empty'}">${hasName ? escapeHtml(item.name) : '.................'}</div>
+            ${dates ? `<div class="card-dates">${escapeHtml(dates)}</div>` : ''}
+            ${hasParents ? `
+              <div class="card-parents">
+                ${item.father ? `<strong>A:</strong> ${escapeHtml(item.father)}` : ''}
+                ${item.father && item.mother ? '<br>' : ''}
+                ${item.mother ? `<strong>I:</strong> ${escapeHtml(item.mother)}` : ''}
+              </div>
+            ` : ''}
+          </div>
+          <div class="card-actions">
+            <button type="button" class="btn-accent btn-sm" onclick="openAddFromAncestor('${groupKey}', ${idx})">+ Anak</button>
+            <button type="button" class="btn-light btn-sm" onclick="openEditAncestor('${groupKey}', ${idx})">Edit</button>
+            <button type="button" class="btn-danger btn-sm" onclick="askDeleteAncestor('${groupKey}', ${idx})" title="Hapus">&times;</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderDescNode(node, isTopGen0 = false) {
+      const dates = formatDates(node);
+      const hasChildren = node.children && node.children.length > 0;
+      return `
+        <li>
+          <div class="card ${isTopGen0 ? 'is-saya' : ''}">
+            <div>
+              <div class="card-role">${escapeHtml(node.role || 'Keturunan')}</div>
+              <div class="card-name serif">${escapeHtml(node.name || '.................')}</div>
+              ${dates ? `<div class="card-dates">${escapeHtml(dates)}</div>` : ''}
+              <div class="card-parents">
+                <strong>A:</strong> ${escapeHtml(node.father || '-')}<br>
+                <strong>I:</strong> ${escapeHtml(node.mother || '-')}
+              </div>
+            </div>
+            <div class="card-actions">
+              <button type="button" class="btn-accent btn-sm" onclick="openAddFromDesc('${node.id}')">+ Anak</button>
+              <button type="button" class="btn-light btn-sm" onclick="openEditDesc('${node.id}')">Edit</button>
+              <button type="button" class="btn-danger btn-sm" onclick="askDeleteDesc('${node.id}')" title="Hapus">&times;</button>
+            </div>
+          </div>
+          ${hasChildren ? `<ul>${node.children.map(ch => renderDescNode(ch, false)).join('')}</ul>` : ''}
+        </li>
+      `;
+    }
+
+    function renderConnector(pairsCount) {
+      let groups = '';
+      for (let i = 0; i < pairsCount; i++) {
+        groups += `<div class="conn-group"></div>`;
+      }
+      return `
+        <div class="level-row" style="margin-bottom:4px;">
+          <div></div>
+          <div class="connector-wrap" style="grid-template-columns: repeat(${pairsCount}, 1fr);">${groups}</div>
+        </div>
+      `;
+    }
+
+    function renderChart() {
+      const chart = document.getElementById('chart');
+      chart.innerHTML = `
+        <div class="chart-header">
+          <h2 class="serif">POHON SILSILAH 7 GENERASI</h2>
+          <p>Dari Generasi 0 (Anak / Saya &amp; Keturunan) hingga Tingkat 7 (Udeg-Udeg / Gantung Siwur)</p>
+        </div>
+
+        <!-- Tingkat 7 Header -->
+        <div class="level-row has-rail" style="margin-bottom:6px;">
+          <div class="level-label">
+            <div class="level-dot"></div>
+            <div><strong>Tingkat 7:</strong><span>Gantung Siwur (Leluhur 7)</span></div>
+          </div>
+          <div class="gen-title serif">GENERASI 7: UDEG-UDEG / GANTUNG SIWUR</div>
+        </div>
+
+        <!-- Tingkat 6: Udeg-Udeg -->
+        <div class="level-row has-rail">
+          <div class="level-label">
+            <div class="level-dot"></div>
+            <div><strong>Tingkat 6:</strong><span>Udeg-Udeg (Leluhur 6)</span></div>
+          </div>
+          <div class="${data.g6.length > 8 ? 'nodes-row-scroll' : 'nodes-grid cols-8'}">
+            ${data.g6.map((item, i) => renderAncestorCard('g6', i, item)).join('')}
+          </div>
+        </div>
+
+        ${renderConnector(4)}
+        <div class="level-row" style="margin-bottom:4px;"><div></div><div class="gen-title serif">GENERASI 6: WARENG</div></div>
+
+        <!-- Tingkat 5: Wareng -->
+        <div class="level-row has-rail">
+          <div class="level-label">
+            <div class="level-dot"></div>
+            <div><strong>Tingkat 5:</strong><span>Wareng (Leluhur 5)</span></div>
+          </div>
+          <div class="${data.g5.length > 4 ? 'nodes-row-scroll' : 'nodes-grid cols-4'}">
+            ${data.g5.map((item, i) => renderAncestorCard('g5', i, item)).join('')}
+          </div>
+        </div>
+
+        <div class="level-row" style="margin-bottom:4px;"><div></div><div class="gen-title serif">GENERASI 5: CANGGAH</div></div>
+
+        <!-- Tingkat 4: Canggah -->
+        <div class="level-row has-rail">
+          <div class="level-label">
+            <div class="level-dot"></div>
+            <div><strong>Tingkat 4:</strong><span>Canggah (Leluhur 4)</span></div>
+          </div>
+          <div class="${data.g4.length > 8 ? 'nodes-row-scroll' : 'nodes-grid cols-8'}">
+            ${data.g4.map((item, i) => renderAncestorCard('g4', i, item)).join('')}
+          </div>
+        </div>
+
+        <div class="level-row" style="margin-bottom:4px;"><div></div><div class="gen-title serif">GENERASI 4: BUYUT</div></div>
+
+        <!-- Tingkat 3: Buyut -->
+        <div class="level-row has-rail">
+          <div class="level-label">
+            <div class="level-dot"></div>
+            <div><strong>Tingkat 3:</strong><span>Buyut (Leluhur 3)</span></div>
+          </div>
+          <div class="${data.g3.length > 8 ? 'nodes-row-scroll' : 'nodes-grid cols-8'}">
+            ${data.g3.map((item, i) => renderAncestorCard('g3', i, item)).join('')}
+          </div>
+        </div>
+
+        ${renderConnector(4)}
+        <div class="level-row" style="margin-bottom:4px;"><div></div><div class="gen-title serif">GENERASI 3: KAKEK &amp; NENEK</div></div>
+
+        <!-- Tingkat 2: Kakek & Nenek -->
+        <div class="level-row has-rail">
+          <div class="level-label">
+            <div class="level-dot"></div>
+            <div><strong>Tingkat 2:</strong><span>Kakek &amp; Nenek</span></div>
+          </div>
+          <div class="${data.g2.length > 4 ? 'nodes-row-scroll' : 'nodes-grid cols-4'}">
+            ${data.g2.map((item, i) => renderAncestorCard('g2', i, item)).join('')}
+          </div>
+        </div>
+
+        ${renderConnector(2)}
+        <div class="level-row" style="margin-bottom:4px;"><div></div><div class="gen-title serif">GENERASI 2: ORANG TUA</div></div>
+
+        <!-- Tingkat 1: Orang Tua -->
+        <div class="level-row has-rail">
+          <div class="level-label">
+            <div class="level-dot"></div>
+            <div><strong>Tingkat 1:</strong><span>Orang Tua</span></div>
+          </div>
+          <div class="${data.g1.length > 2 ? 'nodes-row-scroll' : 'nodes-grid cols-2'}">
+            ${data.g1.map((item, i) => renderAncestorCard('g1', i, item)).join('')}
+          </div>
+        </div>
+
+        ${renderConnector(1)}
+
+        <!-- Generasi 0 & Keturunan ke bawah -->
+        <div class="level-row" style="margin-bottom:0;align-items:flex-start;">
+          <div class="level-label" style="padding-top:16px;">
+            <div class="level-dot"></div>
+            <div><strong>Generasi 0:</strong><span>Anak (Saya) &amp; Keturunan</span></div>
+          </div>
+          <div class="desc-section tree">
+            <ul>
+              ${data.descendants.map(node => renderDescNode(node, true)).join('')}
+            </ul>
+          </div>
+        </div>
+      `;
+
+      document.getElementById('totalCount').textContent = countTotal();
+    }
+
+    // Tree Helpers
+    function findDesc(list, id) {
+      for (const n of (list || [])) {
+        if (n.id === id) return n;
+        const found = findDesc(n.children, id);
+        if (found) return found;
+      }
+      return null;
+    }
+
+    function deleteDesc(list, id) {
+      const idx = list.findIndex(n => n.id === id);
+      if (idx !== -1) {
+        list.splice(idx, 1);
+        return true;
+      }
+      for (const n of list) {
+        if (n.children && deleteDesc(n.children, id)) return true;
+      }
+      return false;
+    }
+
+    // Modal Helpers
+    function clearValidation() {
+      const box = document.getElementById('validationBox');
+      box.classList.remove('show');
+      box.innerHTML = '';
+      ['mName', 'mFather', 'mMother'].forEach(id => {
+        document.getElementById(id).classList.remove('input-error');
+      });
+    }
+
+    function openEditAncestor(groupKey, idx) {
+      const item = data[groupKey][idx];
+      clearValidation();
+      document.getElementById('memberModalTitle').textContent = `Edit ${item.role || 'Leluhur'}`;
+      document.getElementById('mMode').value = 'edit-anc';
+      document.getElementById('mGroup').value = groupKey;
+      document.getElementById('mIndex').value = idx;
+      document.getElementById('mRole').value = item.role || '';
+      document.getElementById('mName').value = item.name || '';
+      document.getElementById('mBirth').value = item.birth || '';
+      document.getElementById('mDeath').value = item.death || '';
+      document.getElementById('mFather').value = item.father || '';
+      document.getElementById('mMother').value = item.mother || '';
+      document.getElementById('memberModal').classList.add('active');
+      document.getElementById('mName').focus();
+    }
+
+    function openAddFromAncestor(groupKey, idx) {
+      const parent = data[groupKey][idx];
+      const info = NEXT_GEN_MAP[groupKey];
+      if (!parent || !info) return;
+
+      clearValidation();
+      document.getElementById('memberModalTitle').textContent = `Tambah Anak ke ${info.label}`;
+      document.getElementById('mMode').value = info.target === 'descendants' ? 'add-gen0' : 'add-anc';
+      document.getElementById('mTargetGroup').value = info.target;
+      document.getElementById('mRole').value = info.label;
+      document.getElementById('mName').value = '';
+      document.getElementById('mBirth').value = '';
+      document.getElementById('mDeath').value = '';
+
+      const isIbu = (parent.role || '').toLowerCase().includes('ibu') || (parent.role || '').toLowerCase().includes('nenek');
+      if (groupKey === 'g1') {
+        document.getElementById('mFather').value = (data.g1[0] && data.g1[0].name) || '';
+        document.getElementById('mMother').value = (data.g1[1] && data.g1[1].name) || '';
+      } else {
+        document.getElementById('mFather').value = isIbu ? '' : (parent.name || '');
+        document.getElementById('mMother').value = isIbu ? (parent.name || '') : '';
+      }
+      document.getElementById('memberModal').classList.add('active');
+      document.getElementById('mName').focus();
+    }
+
+    function openAddFromDesc(parentId) {
+      const parent = findDesc(data.descendants, parentId);
+      if (!parent) return;
+      clearValidation();
+      document.getElementById('memberModalTitle').textContent = `Tambah Anak dari ${parent.name}`;
+      document.getElementById('mMode').value = 'add-desc';
+      document.getElementById('mParentId').value = parentId;
+      document.getElementById('mRole').value = 'Anak';
+      document.getElementById('mName').value = '';
+      document.getElementById('mBirth').value = '';
+      document.getElementById('mDeath').value = '';
+      document.getElementById('mFather').value = parent.name || '';
+      document.getElementById('mMother').value = '';
+      document.getElementById('memberModal').classList.add('active');
+      document.getElementById('mName').focus();
+    }
+
+    function openEditDesc(nodeId) {
+      const node = findDesc(data.descendants, nodeId);
+      if (!node) return;
+      clearValidation();
+      document.getElementById('memberModalTitle').textContent = `Edit: ${node.name}`;
+      document.getElementById('mMode').value = 'edit-desc';
+      document.getElementById('mNodeId').value = nodeId;
+      document.getElementById('mRole').value = node.role || '';
+      document.getElementById('mName').value = node.name || '';
+      document.getElementById('mBirth').value = node.birth || '';
+      document.getElementById('mDeath').value = node.death || '';
+      document.getElementById('mFather').value = node.father || '';
+      document.getElementById('mMother').value = node.mother || '';
+      document.getElementById('memberModal').classList.add('active');
+      document.getElementById('mName').focus();
+    }
+
+    function closeMemberModal() {
+      document.getElementById('memberModal').classList.remove('active');
+    }
+
+    function saveMember(e) {
+      e.preventDefault();
+      clearValidation();
+
+      const mode = document.getElementById('mMode').value;
+      const role = document.getElementById('mRole').value.trim();
+      const name = document.getElementById('mName').value.trim();
+      const birth = document.getElementById('mBirth').value.trim();
+      const death = document.getElementById('mDeath').value.trim();
+      const father = document.getElementById('mFather').value.trim();
+      const mother = document.getElementById('mMother').value.trim();
+
+      const errors = [];
+      const bad = [];
+      if (!name) { errors.push('Nama Lengkap wajib diisi.'); bad.push('mName'); }
+      if (!father) { errors.push('Nama Ayah WAJIB diisi (mandatori).'); bad.push('mFather'); }
+      if (!mother) { errors.push('Nama Ibu WAJIB diisi (mandatori).'); bad.push('mMother'); }
+
+      if (errors.length > 0) {
+        const box = document.getElementById('validationBox');
+        box.innerHTML = errors.map(err => `<div>&bull; ${escapeHtml(err)}</div>`).join('');
+        box.classList.add('show');
+        bad.forEach(id => document.getElementById(id).classList.add('input-error'));
+        return;
+      }
+
+      if (mode === 'edit-anc') {
+        const g = document.getElementById('mGroup').value;
+        const idx = Number(document.getElementById('mIndex').value);
+        data[g][idx] = { role, name, birth, death, father, mother };
+        showToast(`Data "${name}" berhasil diperbarui!`);
+      } else if (mode === 'add-anc') {
+        const tg = document.getElementById('mTargetGroup').value;
+        data[tg].push({ role, name, birth, death, father, mother });
+        showToast(`Cabang "${name}" ditambahkan ke ${tg.toUpperCase()}!`);
+      } else if (mode === 'add-gen0') {
+        data.descendants.push({
+          id: 'd_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+          role, name, birth, death, father, mother, children: []
+        });
+        showToast(`"${name}" ditambahkan ke Generasi 0!`);
+      } else if (mode === 'add-desc') {
+        const pid = document.getElementById('mParentId').value;
+        const p = findDesc(data.descendants, pid);
+        if (p) {
+          if (!p.children) p.children = [];
+          p.children.push({
+            id: 'd_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+            role, name, birth, death, father, mother, children: []
+          });
+          showToast(`Anak "${name}" berhasil ditambahkan!`);
+        }
+      } else if (mode === 'edit-desc') {
+        const nid = document.getElementById('mNodeId').value;
+        const n = findDesc(data.descendants, nid);
+        if (n) {
+          n.role = role; n.name = name; n.birth = birth;
+          n.death = death; n.father = father; n.mother = mother;
+          showToast(`Data "${name}" berhasil diperbarui!`);
+        }
+      }
+
+      saveData();
+      renderChart();
+      closeMemberModal();
+    }
+
+    // Delete Modal
+    function askDeleteAncestor(groupKey, idx) {
+      if (data[groupKey].length <= 1) {
+        showToast('Minimal harus ada 1 kartu pada setiap generasi.', 'error');
+        return;
+      }
+      const item = data[groupKey][idx];
+      pendingDelete = { type: 'anc', groupKey, idx };
+      document.getElementById('deleteMessage').textContent =
+        `Hapus "${item.name || item.role || 'anggota ini'}" dari generasi ini?`;
+      document.getElementById('deleteModal').classList.add('active');
+    }
+
+    function askDeleteDesc(nodeId) {
+      if (data.descendants.length <= 1 && data.descendants[0].id === nodeId) {
+        showToast('Minimal harus ada 1 kartu di Generasi 0.', 'error');
+        return;
+      }
+      const node = findDesc(data.descendants, nodeId);
+      if (!node) return;
+      pendingDelete = { type: 'desc', nodeId };
+      const extra = (node.children && node.children.length > 0)
+        ? ` beserta seluruh turunannya (${node.children.length} cabang anak)` : '';
+      document.getElementById('deleteMessage').textContent =
+        `Hapus "${node.name || 'anggota ini'}"${extra}?`;
+      document.getElementById('deleteModal').classList.add('active');
+    }
+
+    function closeDeleteModal() {
+      pendingDelete = null;
+      document.getElementById('deleteModal').classList.remove('active');
+    }
+
+    document.getElementById('confirmDeleteBtn').addEventListener('click', () => {
+      if (pendingDelete) {
+        if (pendingDelete.type === 'anc') {
+          data[pendingDelete.groupKey].splice(pendingDelete.idx, 1);
+          showToast('Kartu berhasil dihapus.');
+        } else {
+          deleteDesc(data.descendants, pendingDelete.nodeId);
+          showToast('Cabang keturunan berhasil dihapus.');
+        }
+        saveData();
+        renderChart();
+      }
+      closeDeleteModal();
+    });
+
+    // Toolbar Actions
+    function resetToExample() {
+      data = JSON.parse(JSON.stringify(exampleData));
+      saveData();
+      renderChart();
+      showToast('Data berhasil direset ke contoh gambar.');
+    }
+
+    function exportJSON() {
+      const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `silsilah-7-generasi-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('File JSON berhasil diexport.');
+    }
+
+    function importJSON(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        try {
+          const parsed = JSON.parse(ev.target.result);
+          if (parsed && parsed.g1 && parsed.descendants) {
+            data = parsed;
+            saveData();
+            renderChart();
+            showToast('Data JSON berhasil diimpor!');
+          } else {
+            showToast('Struktur JSON tidak sesuai.', 'error');
+          }
+        } catch {
+          showToast('Format file JSON tidak valid.', 'error');
+        }
+      };
+      reader.readAsText(file);
+      e.target.value = '';
+    }
+
+    // Close modals when clicking backdrop
+    document.getElementById('memberModal').addEventListener('click', e => {
+      if (e.target.id === 'memberModal') closeMemberModal();
+    });
+    document.getElementById('deleteModal').addEventListener('click', e => {
+      if (e.target.id === 'deleteModal') closeDeleteModal();
+    });
+
+    renderChart();
+  </script>
+</body>
+</html>
